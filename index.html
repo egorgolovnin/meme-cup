@@ -115,9 +115,11 @@ const M=[
 ["H3EYjpr3QMQ","Это мой гриб!","Вы чё мой гриб снимаете?"],
 ["99KXLg3IMVI","13 медведей и 38 дублей","Ведущая не может дочитать новость"],
 ["7OK4OSrxjJU","Альтушка через госуслуги","Заполни форму и жди доставку"]];
-const RN=["1/32 финала","1/16 финала","1/8 финала","Четвертьфинал","Полуфинал","Финал"],K="memecup-stream32",$=i=>document.getElementById(i),url=i=>"https://www.youtube.com/watch?v="+M[i][0],img=i=>`img/${M[i][0]}.jpg`;
+const RN=["1/32 финала","1/16 финала","1/8 финала","Четвертьфинал","Полуфинал","Финал"],K="memecup-stream32b",$=i=>document.getElementById(i),url=i=>"https://www.youtube.com/watch?v="+M[i][0],img=i=>`img/${M[i][0]}.jpg`;
 // новый турнир: n случайных мемов из общего списка (16 или 32)
-const mix=n=>{const a=M.map((_,i)=>i);for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const mix=n=>{const a=M.map((_,i)=>i);for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}const s=a.slice(0,n),at=v=>s.findIndex(i=>M[i][0]===v),p=at("o7uDERvtqhc"),q=at("iussxrjfmGg");
+  // «Пацаны ваще ребята» и «Окак» всегда встречаются в первом раунде
+  if(p>=0&&q>=0)[s[p^1],s[q]]=[s[q],s[p^1]];return s};
 const ok=s=>s&&Array.isArray(s.o)&&[16,32,64].includes(s.o.length)&&new Set(s.o).size===s.o.length&&s.o.every(i=>M[i])&&Array.isArray(s.p)&&s.p.length<s.o.length&&s.p.every(x=>x===0||x===1);
 const EMB=location.protocol.startsWith("http")&&!window.claude&&!/claude/.test(location.hostname);
 let S,LIVE=null,busy=false;
