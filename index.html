@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Турнир мемов: стрим</title>
+<meta name="claude:search" content="Игра-турнир на выбывание для стрима: 32 русских мема, можно сыграть всеми или случайными 16. Стример выбирает лучший мем в каждой паре, зрители голосуют в чате цифрами 1 и 2, победитель идёт по сетке до финала. Жёлто-красная страница, снизу сетка плей-офф. Другие названия: батл мемов, this or that, bracket.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--y:#ffd60a;--k:#17130a;--r:#d9141e;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--y);color:var(--k);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.vs,.big{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}
+.wrap{max-width:clamp(1000px,145vh,1500px);margin:auto;padding:0 16px}
+header{padding:22px 0 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,46px)}
+#round{font-weight:700;font-size:18px}
+.bar{height:10px;background:#e0b900}.bar i{display:block;height:100%;width:0;background:var(--r);transition:width .3s}
+#duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;padding:20px 0 12px}
+.card{background:var(--w);display:flex;flex-direction:column;align-self:stretch;transition:transform .15s}
+.card:hover{transform:translateY(-4px)}
+.pick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;flex:1;width:100%}
+.pick img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--k)}
+.pick h2{font-size:clamp(17px,2.5vw,27px);padding:14px 16px 4px;overflow-wrap:break-word}
+.pick p{margin:0;padding:0 16px 14px;flex:1}
+.pick b{display:block;background:var(--r);color:#fff;text-align:center;padding:12px 8px;font-size:18px}
+.pick:hover b{background:#b00d16}
+.yt{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 8px;color:var(--k);font-weight:600;text-align:center}
+.vs{font-size:clamp(22px,4vw,44px);color:var(--r)}
+:focus-visible{outline:4px solid #1746d1;outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-bottom:26px}
+.tools button{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:0 18px;border:2px solid var(--k);background:transparent;color:var(--k);cursor:pointer}
+.tools button:hover:not(:disabled){background:var(--k);color:var(--y)}
+.tools button:disabled{opacity:.4;cursor:default}
+#chat{margin:0 0 16px;text-align:center;font-weight:700;font-size:20px}
+.pick b{font:400 30px/1 "Dela Gothic One",Impact,sans-serif}
+#win{display:grid;align-items:center;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--r);color:#fff;margin:20px 0 14px}
+#win img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+#win div{padding:28px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.big{font-size:clamp(26px,4.4vw,46px)}
+#win a{align-self:start;background:var(--y);color:var(--k);font-weight:700;padding:12px 18px;text-decoration:none}
+[hidden]{display:none!important}
+.card.on{transform:scale(1.03);z-index:1}.card.off{opacity:.25;transform:scale(.95)}
+.card{transition:transform .25s,opacity .25s}
+#rate{background:var(--w);padding:24px 0 30px}
+#rate h2{font-size:28px}#rate p{margin:6px 0 16px}
+.row{display:grid;grid-template-columns:34px 64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0}
+.row img{width:64px;height:44px;object-fit:cover;display:block}
+.row .n{font-weight:700;font-size:18px;text-align:right}
+.row .t{font-weight:600;line-height:1.2}.row.me .t::after{content:" — твой выбор";color:var(--r)}
+.row .l{height:10px;background:#f1e9cf;margin-top:5px}.row .l i{display:block;height:100%;background:var(--y)}.row.me .l i{background:var(--r)}
+.row .v{text-align:right;font-weight:700;white-space:nowrap}.row .v small{display:block;font-weight:400;font-size:13px}
+dialog{border:0;padding:0;background:var(--k);color:#fff;width:min(960px,calc(100vw - 24px))}
+dialog::backdrop{background:#000b}
+dialog iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+dialog div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 14px}
+dialog a{color:var(--y)}dialog button{font:600 16px "Golos Text",sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--y);color:var(--k);cursor:pointer}
+#net{background:var(--k);color:#fff;padding:28px 0 36px}
+#net h2{font-size:28px;margin-bottom:14px}
+.scroll{overflow-x:auto;padding:6px 6px 10px}
+.tree{display:grid;grid-template-columns:repeat(5,minmax(178px,1fr));gap:16px;min-width:1000px}
+.col{display:flex;flex-direction:column}
+.col h3{font-size:16px;color:var(--y);margin-bottom:8px}
+.ms{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:10px}
+.m{display:grid;gap:2px}
+.s{display:flex;align-items:center;gap:8px;background:#332c1b;min-height:40px;font-size:14px;line-height:1.15;color:#fff;text-decoration:none;padding-right:8px}
+.s img{width:52px;height:40px;object-fit:cover;flex:none}
+.s.x{color:#a89f88}.s.x img{filter:grayscale(1);opacity:.5}
+.s.w{background:var(--y);color:var(--k);font-weight:700}
+.s.e{color:#a89f88;padding-left:12px}
+.m.now{outline:3px solid var(--r);outline-offset:2px}
+@media(max-width:600px){.row{grid-template-columns:24px 56px minmax(0,1fr) auto;gap:10px}.row img{width:56px}.row .v small{display:none}.row .t{font-size:15px}#duel{gap:8px}.vs{display:none}#duel{grid-template-columns:repeat(2,minmax(0,1fr))}.pick p{display:none}.pick h2{padding:10px 10px 12px;flex:1}.pick h2{font-size:15px}.yt{font-size:14px}#win{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="wrap"><header><h1>Турнир русских мемов</h1><div id="round" aria-live="polite"></div></header></div>
+<div class="bar"><i id="prog"></i></div>
+<main class="wrap">
+<section id="duel"></section>
+<p id="chat">Чат, голосуй: пиши 1 или 2</p>
+<section id="win" hidden></section>
+<div class="tools"><button id="undo">Вернуть выбор</button><button id="full">Новый: все 32</button><button id="again">Новый: 16 мемов</button><button id="copy" hidden>Скопировать итог</button><button id="story" hidden>Картинка для сторис</button><span id="msg" aria-live="polite"></span></div>
+</main>
+<section id="rate" hidden><div class="wrap"><h2>Рейтинг всех игроков</h2><p id="cnt"></p><div id="rows"></div></div></section>
+<section id="net"><div class="wrap"><h2>Сетка</h2><div class="scroll" tabindex="0" aria-label="Турнирная сетка"><div class="tree" id="tree"></div></div></div></section>
+<dialog id="tv" aria-label="Видео"><div><a id="tvl" target="_blank" rel="noopener">Открыть на YouTube</a><button id="tvx">Закрыть</button></div></dialog>
+<script>{
+const M=[
+["8-daMyeA8RE","Это фиаско, братан","Собака, снег и самый честный комментарий"],
+["LO10fU7u0rY","Ты втираешь мне какую-то дичь","Когда собеседник совсем заврался"],
+["aG_B2azQ87A","Свидетель из Фрязино","Взгляд человека, который видел всё"],
+["7txCSVZsbU0","Идущий к реке","«Я в своём познании настолько преисполнился…»"],
+["sZT6SSuTPUc","Вы продаёте рыбов?","«Нет, просто показываю». — «Красивое»"],
+["TY1ymotP0P0","Язь — рыба моей мечты","Счастье рыбака в чистом виде"],
+["xlOjWHWzSYM","Женщина с кандибобером","Главная по головным уборам"],
+["UFUtDdgEYwk","Ты кто такой? Давай, до свидания!","Свадебный батл, который запели все"],
+["GEAYQpqQPy8","Чувак, это рэпчик","Двое, сугробы и рождение легенды"],
+["EV5vjsUJqgE","Что вы делаете в моём холодильнике?","Геннадий Горин недоволен"],
+["qn9FkoqYgI4","Вы кто такие? Я вас не звал","Гостеприимство за пять секунд"],
+["L2vBIngvR6Q","Ведущая и пособие","Рассмеялась прямо на новости о выплатах"],
+["AFC-3PH79gQ","А я думала, сова","Самое неожиданное признание в парке"],
+["X_TlDcHmOoc","Ты дурак, что ли?","Губерниев в прямом эфире"],
+["pjM6zGdkZpU","Мужик проиграл в казино","Крик души за игровым столом"],
+["7XHutNFmg30","У меня лапки","Лучшая отговорка от любой работы"],
+["o7uDERvtqhc","Пацаны ваще ребята","Чётко. Умеете, могёте"],
+["i_VM8hKuNmI","Мужики погнали на рыбалку","До рыбы ещё не доехали"],
+["cMIHLzuJ4Wg","Салат меня бесит, а чай вкусный","Честный обзор школьной столовой"],
+["MvfL1XtKQ2w","Ведущий и фамилия","Чемпионка мира Соронзонболдын"],
+["34Rlo5qEq3Y","Клянусь!","Самая искренняя свадебная клятва"],
+["I0yJADAa5F8","Свинья вырубила саму себя","Нокаут без соперника"],
+["yKUWmn6FyPA","Птица счастья","Сорвала прямой эфир журналисту"],
+["8KR2lCp-J5c","Мама, я не могу остановиться!","Вперёд, вперёд, вперёд!"],
+["iussxrjfmGg","Окак","Чёрный кот в кофте, главный мем 2025 года"],
+["3CkjfsH-4cw","Виталий, сколько у вас высших образований?","И когда вернёте булочку с сосиской"],
+["zDhxA8rZY4k","Большой русский Шлёпа","Рекламирует пельмени"],
+["bRc4w2nTvec","Ничего не понял, но очень интересно","Ответ на любое совещание"],
+["FDN-9148FPs","Парень хочет шоколадку","И очень из-за этого страдает"],
+["H3EYjpr3QMQ","Это мой гриб!","Вы чё мой гриб снимаете?"],
+["99KXLg3IMVI","13 медведей и 38 дублей","Ведущая не может дочитать новость"],
+["7OK4OSrxjJU","Альтушка через госуслуги","Заполни форму и жди доставку"]];
+const RN=["1/32 финала","1/16 финала","1/8 финала","Четвертьфинал","Полуфинал","Финал"],K="memecup-stream32",$=i=>document.getElementById(i),url=i=>"https://www.youtube.com/watch?v="+M[i][0],img=i=>`img/${M[i][0]}.jpg`;
+// новый турнир: n случайных мемов из общего списка (16 или 32)
+const mix=n=>{const a=M.map((_,i)=>i);for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)};
+const ok=s=>s&&Array.isArray(s.o)&&[16,32,64].includes(s.o.length)&&new Set(s.o).size===s.o.length&&s.o.every(i=>M[i])&&Array.isArray(s.p)&&s.p.length<s.o.length&&s.p.every(x=>x===0||x===1);
+const EMB=location.protocol.startsWith("http")&&!window.claude&&!/claude/.test(location.hostname);
+let S,LIVE=null,busy=false;
+const uid=()=>crypto.randomUUID?.()||"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+const me=(()=>{let v;try{v=localStorage.getItem(K+"id")}catch{}if(!/^[0-9a-f-]{36}$/.test(v||"")){v=uid();try{localStorage.setItem(K+"id",v)}catch{}}return v})();
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c;
+// Общий счёт: есть только когда страница открыта как сайт (main.py)
+async function api(p,body){try{const r=await fetch(p,body?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}:{});if(!r.ok)return null;const d=await r.json();return d&&d.memes&&Number.isFinite(d.players)?d:null}catch{return null}}
+async function send(){if(!LIVE||!over()||S.sent)return;const s=S;const d=await api("api/vote",{player:me,memes:s.o.map(i=>M[i][0]),picks:s.p});if(d){s.sent=true;LIVE=d;save()}rate(!d)}
+function rate(fail){
+  const done=over();$("rate").hidden=!(LIVE&&done);$("story").hidden=!(EMB&&done);if(!LIVE||!done)return;
+  const c=M[calc().at(-1)[0]][0],n=LIVE.players,L=M.map(m=>({m,...(LIVE.memes[m[0]]||{cups:0,wins:0,games:0})})).map(x=>({...x,w:x.games?x.wins/x.games:0})).sort((a,b)=>(b.wins+2)/(b.games+4)-(a.wins+2)/(a.games+4)||b.cups-a.cups);
+  $("cnt").textContent=(fail?"Твой голос пока не отправился, попробуем при следующем открытии. ":"")+(n?`${n%10===1&&n%100!==11?"Сыграл":"Сыграли"} ${n} ${plural(n,"человек","человека","человек")}. Процент показывает, как часто мем побеждает в своих парах. Считаем последний турнир каждого, голоса анонимные.`:"Пока никто не доиграл.");
+  $("rows").innerHTML=L.map((x,i)=>{const p=Math.round(x.w*100);return`<div class="row${x.m[0]===c?" me":""}"><span class="n">${i+1}</span><img src="img/${x.m[0]}.jpg" alt="" loading="lazy"><div><div class="t">${x.m[1]}</div><div class="l"><i style="width:${p}%"></i></div></div><div class="v">${p}%<small>кубков: ${x.cups}</small></div></div>`}).join("");
+}
+const need=()=>S.o.length-1,over=()=>S.p.length===need(),R=i=>RN[6-Math.log2(S.o.length)+i];
+// раунды от первого до победителя, неизвестные места — null
+const calc=()=>{const r=[S.o];let k=0;for(let n=S.o.length/2;n;n>>=1){const prev=r.at(-1);r.push(Array.from({length:n},(_,i)=>{const p=S.p[k++];return p===undefined?null:prev[i*2+p]}))}return r};
+const where=()=>{let k=S.p.length,r=0,n=S.o.length/2;while(n&&k>=n){k-=n;n>>=1;r++}return[r,k,n]};
+function draw(){
+  const T=calc(),[r,k,n]=where(),done=over(),last=T.length-1;
+  $("round").textContent=done?"Победитель выбран":n===1?"Финал":`${R(r)}, пара ${k+1} из ${n}`;
+  $("prog").style.width=S.p.length/need()*100+"%";
+  $("duel").hidden=$("chat").hidden=done;$("win").hidden=$("copy").hidden=!done;$("undo").disabled=!S.p.length;$("msg").textContent="";rate();
+  if(done){const c=T[last][0];$("win").innerHTML=`<img src="${img(c)}" alt=""><div><span>Лучший русский мем</span><span class="big">${M[c][1]}</span><a href="${url(c)}" target="_blank" rel="noopener">Смотреть на YouTube</a></div>`}
+  else{const c=i=>{const m=T[r][k*2+i];return`<article class="card"><button class="pick" id="p${i}"><img src="${img(m)}" alt=""><h2>${M[m][1]}</h2><p>${M[m][2]}</p><b>${i+1}</b></button><a class="yt" href="${url(m)}" target="_blank" rel="noopener">Смотреть на YouTube</a></article>`};
+    $("duel").innerHTML=c(0)+'<div class="vs">или</div>'+c(1);
+    $("p0").onclick=()=>go(0);$("p1").onclick=()=>go(1)}
+  const slot=(m,cl)=>m===null?'<div class="s e">ждём</div>':`<a class="s ${cl}" href="${url(m)}" target="_blank" rel="noopener"><img src="${img(m)}" alt=""><span>${M[m][1]}</span></a>`;
+  $("tree").style.cssText=`grid-template-columns:repeat(${T.length},minmax(178px,1fr));min-width:${T.length*200}px`;
+  $("tree").innerHTML=T.map((row,ri)=>`<div class="col"><h3>${ri===last?"Победитель":R(ri)}</h3><div class="ms">${
+    ri===last?`<div class="m">${slot(row[0],"w")}</div>`:
+    Array.from({length:row.length/2},(_,i)=>{const w=T[ri+1][i],s=m=>slot(m,w===null?"":w===m?"w":"x");return`<div class="m${!done&&ri===r&&i===k?" now":""}">${s(row[i*2])}${s(row[i*2+1])}</div>`}).join("")}</div></div>`).join("");
+}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+function go(i){
+  if(busy||over()||$("tv").open)return;busy=true;
+  document.querySelectorAll("#duel .card").forEach((c,j)=>c.classList.add(j===i?"on":"off"));
+  setTimeout(()=>{busy=false;S.p.push(i);S.sent=false;save();draw();follow();
+    if($("duel").getBoundingClientRect().top<0||over())scrollTo({top:0});send()},matchMedia("(prefers-reduced-motion:reduce)").matches?0:300);
+}
+// сетка сама подъезжает к текущему раунду
+function follow(){const b=document.querySelector(".scroll"),c=$("tree").children[over()?calc().length-1:where()[0]];b.scrollLeft=c.offsetLeft-$("tree").offsetLeft}
+$("undo").onclick=()=>{if(busy)return;S.p.pop();S.sent=false;save();draw();follow()};
+const fresh=n=>{if(busy)return;S={o:mix(n),p:[]};save();draw();follow();scrollTo(0,0)};
+$("again").onclick=()=>fresh(16);$("full").onclick=()=>fresh(32);
+$("copy").onclick=async()=>{const T=calc(),c=T.at(-1)[0],f=T.at(-2).find(x=>x!==c);try{await navigator.clipboard.writeText(`Мой лучший русский мем: ${M[c][1]}\n${url(c)}\nВ финале обошёл: ${M[f][1]}${EMB?`\nТвой какой? ${location.href}`:""}`);$("msg").textContent="Скопировано"}catch{$("msg").textContent="Не удалось скопировать"}};
+// видео внутри страницы — только на сайте; иначе обычная ссылка
+document.addEventListener("click",e=>{const a=e.target.closest?.('a[href*="watch?v="]');if(!a||!EMB||a.id==="tvl"||e.metaKey||e.ctrlKey)return;e.preventDefault();
+  const v=a.href.split("v=")[1],f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0`;f.allow="autoplay; encrypted-media; fullscreen; picture-in-picture";f.referrerPolicy="strict-origin-when-cross-origin";f.title="Видео с YouTube";
+  $("tv").querySelector("iframe")?.remove();$("tv").prepend(f);$("tvl").href=a.href;$("tv").showModal()});
+$("tv").onclose=()=>$("tv").querySelector("iframe")?.remove();$("tvx").onclick=()=>$("tv").close();
+$("tv").onclick=e=>{if(e.target===$("tv"))$("tv").close()};
+// картинка 1080×1920 с победителем и финалистами
+async function story(){
+  const T=calc(),c=T.at(-1)[0],f=T.at(-2).find(x=>x!==c),semi=T.at(-3).filter(x=>!T.at(-2).includes(x)),W=1080,cv=document.createElement("canvas"),g=cv.getContext("2d");cv.width=W;cv.height=1920;
+  await document.fonts.load('60px "Dela Gothic One"',"Мем");await document.fonts.load('600 36px "Golos Text"',"Мем");
+  const pic=(i,x,y,w,h)=>new Promise(r=>{const a=new Image;a.onload=()=>{const ih=a.width*9/16,k=Math.min(a.width/w,ih/h),sw=w*k,sh=h*k;g.drawImage(a,(a.width-sw)/2,(a.height-sh)/2,sw,sh,x,y,w,h);r()};a.onerror=r;a.src=img(i)});
+  const text=(t,x,y,w,size,font,lh=1.12)=>{g.font=`${size}px ${font}`;let line="";for(const q of t.split(" ")){if(line&&g.measureText(line+" "+q).width>w){g.fillText(line,x,y);y+=size*lh;line=q}else line=line?line+" "+q:q}g.fillText(line,x,y);return y+size*lh};
+  const D='"Dela Gothic One"',B='"Golos Text"';g.fillStyle="#ffd60a";g.fillRect(0,0,W,1920);
+  g.fillStyle="#17130a";text("Мой лучший русский мем",80,330,920,68,D);
+  g.fillStyle="#d9141e";g.fillRect(80,470,920,810);await pic(c,80,470,920,518);
+  g.fillStyle="#fff";text(M[c][1],120,1085,840,72,D);
+  g.fillStyle="#17130a";g.font="600 34px "+B;g.fillText("Ещё дошли до полуфинала",80,1350);
+  let x=80;for(const i of[f,...semi]){await pic(i,x,1375,293,165);x+=313.5}
+  text("А твой какой?",80,1650,920,60,D);
+  const b=await new Promise(r=>cv.toBlob(r,"image/png")),file=new File([b],"moy-mem.png",{type:"image/png"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch{}return b}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);return b}
+$("story").onclick=async()=>{$("story").disabled=true;try{await story();$("msg").textContent="Картинка готова"}catch{$("msg").textContent="Не получилось собрать картинку"}$("story").disabled=false};
+addEventListener("keydown",e=>{if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||e.target.closest?.(".scroll"))return;if(e.key==="ArrowLeft"||e.key==="1")go(0);if(e.key==="ArrowRight"||e.key==="2")go(1)});
+const start=d=>{let s=d;if(!ok(s))try{s=JSON.parse(localStorage.getItem(K))}catch{}S=ok(s)?s:{o:mix(32),p:[]};draw();follow();rate()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+}</script></body></html>
